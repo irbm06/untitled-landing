@@ -42,9 +42,17 @@ body.is-intro { overflow: hidden; height: 100vh; }
   background: linear-gradient(180deg,
     var(--navy) 0, var(--navy) calc(3400 * var(--u)),
     #2f45ff calc(4400 * var(--u)), #c9d0ff calc(5600 * var(--u)), #fff calc(6300 * var(--u)));
-  transition: opacity 1.8s cubic-bezier(.65,0,.35,1);
+  /* Frame 4 → 5: the light spreads out from the lamp and pushes the dark away in a soft ring,
+     instead of the whole dark layer fading (a plain fade blends navy into cream and goes grey) */
+  --hole: 0px;
+  -webkit-mask-image: radial-gradient(circle at calc(var(--mx) + 3630 * var(--u)) calc(2145 * var(--u)),
+    transparent var(--hole), #000 calc(var(--hole) * 1.6 + 1px));
+          mask-image: radial-gradient(circle at calc(var(--mx) + 3630 * var(--u)) calc(2145 * var(--u)),
+    transparent var(--hole), #000 calc(var(--hole) * 1.6 + 1px));
+  transition: --hole 2.3s cubic-bezier(.5,0,.2,1), opacity .9s ease 1.5s;
 }
-.intro.is-gone { opacity: 0; pointer-events: none; }
+@property --hole { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.intro.is-gone { --hole: 150vmax; opacity: 0; pointer-events: none; }
 
 .intro-glow {
   position: absolute;
