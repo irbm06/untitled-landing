@@ -1,0 +1,5 @@
+# only the website goes to GitHub Pages: no Blender source files, scripts or design references
+*.blend
+*.blend1
+*.py
+ref/

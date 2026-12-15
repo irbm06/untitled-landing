@@ -1,0 +1,35 @@
+/* site menu: MATERIAL · lamp (home) · HOW TO PLAY — shared by every page */
+.site-nav { position: fixed; top: clamp(14px, 2.3vw, 36px); left: 50%; z-index: 9991; transform: translateX(-50%);
+  display: flex; align-items: center; gap: clamp(18px, 2.2vw, 34px);
+  font: 500 clamp(10px, .82vw, 13px)/1 'Jost', 'Pretendard', system-ui, sans-serif; letter-spacing: .06em;
+  transition: opacity .5s, transform .5s; }
+body.is-intro .site-nav { opacity: 0; pointer-events: none; transform: translate(-50%, -10px); }
+.site-nav a { color: #9c9ca6; text-decoration: none; transition: color .25s; white-space: nowrap; }
+.site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"]:hover { color: #ff6949; }
+.site-nav a[aria-current="page"] { color: #55555f; }
+.site-nav a:focus-visible { outline: 2px solid #ff6949; outline-offset: 4px; border-radius: 4px; }
+.site-nav .nav-text { width: 9.5em; }
+.site-nav .nav-text:first-child { text-align: right; }
+
+/* the lamp: orange shade + black stand; hover → the shade lights up yellow and glows */
+.site-nav .nav-lamp { position: relative; display: block; width: clamp(20px, 1.75vw, 28px); aspect-ratio: 372 / 416; --dome: #ff6949; --stand: #17171c; }
+.site-nav .nav-lamp svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.site-nav .nav-lamp .lit { opacity: 0; transition: opacity .3s; }
+.site-nav .nav-lamp::before { content: ''; position: absolute; left: 50%; top: 30%; width: 380%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(.4);
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 226, 92, .75), rgba(255, 190, 60, .28) 45%, rgba(255, 170, 40, 0) 100%);
+  opacity: 0; transition: opacity .35s, transform .5s cubic-bezier(.2, .8, .3, 1); pointer-events: none; }
+.site-nav .nav-lamp:hover::before, .site-nav .nav-lamp:focus-visible::before { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.site-nav .nav-lamp:hover .lit, .site-nav .nav-lamp:focus-visible .lit { opacity: 1; animation: navFlicker .5s steps(1) 1; }
+@keyframes navFlicker { 0% { opacity: 1; } 12% { opacity: .2; } 24% { opacity: 1; } 34% { opacity: .35; } 46%, 100% { opacity: 1; } }
+
+/* the whole screen dims while the lamp is lit, with a pool of warm light round the lamp */
+.nav-dim { position: fixed; inset: 0; z-index: 9990; pointer-events: none; opacity: 0; transition: opacity .45s;
+  background: radial-gradient(circle at 50% var(--ly, 60px), rgba(255, 200, 80, .16) 0, rgba(60, 52, 50, .3) 90px, rgba(14, 15, 30, .58) 340px); }
+body.nav-lit .nav-dim { opacity: 1; }
+body.nav-lit .site-nav a.nav-text { color: #d9d9e2; }
+body.nav-lit .site-nav a.nav-text:hover { color: #ff6949; }
+@media (prefers-reduced-motion: reduce) { .site-nav .nav-lamp .lit { animation: none; } }
+
+/* the lamp takes you home: the room fades to the landing's navy first, then the page changes */
+.nav-dark { position: fixed; inset: 0; z-index: 9992; pointer-events: none; background: #0b1145; opacity: 0; transition: opacity 1.1s cubic-bezier(.45, 0, .25, 1); }
+body.nav-going .nav-dark { opacity: 1; pointer-events: auto; }

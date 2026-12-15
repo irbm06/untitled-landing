@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1396.27" height="1253.27" viewBox="0 0 1396.27 1253.27" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SAND glow" filter="url(#filter0_f_0_8)">
+<ellipse cx="698.133" cy="626.633" rx="610" ry="538.5" fill="url(#paint0_radial_0_8)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_8" x="0" y="0" width="1396.27" height="1253.27" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="44.0663" result="effect1_foregroundBlur_0_8"/>
+</filter>
+<radialGradient id="paint0_radial_0_8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(698.133 626.633) scale(610 538.5)">
+<stop stop-color="#F5B833" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#F5B833" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

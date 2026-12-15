@@ -1,0 +1,407 @@
+/* 1 design unit = 1px of the 7749px-wide Figma frame, scaled to the window width minus the side margins */
+:root {
+  /* --vw = window width minus the page scrollbar (main.js measures it once, so nothing jumps when the scrollbar appears) */
+  --mx: calc(var(--vw, 100vw) * .07);          /* side margin (laptop screens felt cramped edge to edge); main.js MX matches */
+  --u: calc((var(--vw, 100vw) - 2 * var(--mx)) / 7749);
+  --navy: #0b1145;
+  --ink: #2b2d3a;
+  --orange: #ff6a4a;
+  --blue: #334dff;
+  --lime: #ddeb5e;
+  --pink: #f874d6;
+  --cyan: #55ffff;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.2, 1.35, .35, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: auto; }
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  overflow-x: hidden;
+}
+body.is-intro { overflow: hidden; height: 100vh; }
+
+/* absolute placement from Figma coordinates */
+.u {
+  position: absolute;
+  left: calc(var(--x, 0) * var(--u));
+  top: calc(var(--y, 0) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+.u:not([style*="--w"]) { width: auto; }
+.u:not([style*="--h"]) { height: auto; }
+/* top-level content sits inside the side margins (pieces nested in panels/sections stay relative to their box) */
+.page > .u, .intro > .u { left: calc(var(--mx) + var(--x, 0) * var(--u)); }
+
+/* ---------- Frame 3 / 4: intro ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 5; overflow: hidden;
+  background: linear-gradient(180deg,
+    var(--navy) 0, var(--navy) calc(3400 * var(--u)),
+    #2f45ff calc(4400 * var(--u)), #c9d0ff calc(5600 * var(--u)), #fff calc(6300 * var(--u)));
+  transition: opacity 1.8s cubic-bezier(.65,0,.35,1);
+}
+.intro.is-gone { opacity: 0; pointer-events: none; }
+
+.intro-glow {
+  position: absolute;
+  left: calc(var(--mx) + 3630 * var(--u)); top: calc(2145 * var(--u));
+  width: calc(6400 * var(--u)); height: calc(6400 * var(--u));
+  margin: calc(-3200 * var(--u)) 0 0 calc(-3200 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    #fffbe9 0%, #fff1c4 12%, #f6dc9e 24%, #d9b78a 34%,
+    rgba(120, 96, 120, .55) 46%, rgba(11, 17, 69, 0) 64%);
+  transform: scale(.04); opacity: 0;
+  transition: transform 1.6s var(--ease-out), opacity .6s ease;
+}
+.is-lit .intro-glow { transform: scale(1); opacity: 1; }
+.is-f5 .intro-glow { transform: scale(2.6); transition: transform 2.4s cubic-bezier(.65,0,.35,1), opacity .6s; }
+
+
+.intro-cone {
+  position: absolute; left: calc(var(--mx) + 1630 * var(--u)); top: calc(2215 * var(--u));
+  width: calc(4000 * var(--u)); height: calc(5600 * var(--u));
+  background: linear-gradient(to bottom, rgba(255, 240, 205, .55), rgba(255, 233, 190, .22) 55%, rgba(255, 233, 190, 0));
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  filter: blur(calc(90 * var(--u)));
+  opacity: 0; transform-origin: 50% 0; transform: scaleY(.6);
+  transition: opacity 1.6s cubic-bezier(.33,1,.68,1) .25s, transform 1.8s var(--ease-out) .25s;
+}
+.is-lit .intro-cone { opacity: 1; transform: none; }
+
+.flash {
+  position: absolute;
+  left: calc(var(--mx) + 3630 * var(--u)); top: calc(2075 * var(--u));
+  width: calc(1600 * var(--u)); height: calc(1600 * var(--u));
+  margin: calc(-800 * var(--u)) 0 0 calc(-800 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, rgba(255, 250, 220, .8) 30%, rgba(255, 240, 200, 0) 70%);
+  opacity: 0; transform: scale(.3); pointer-events: none;
+}
+.is-lit .flash { animation: flash .9s cubic-bezier(.16,1,.3,1); }
+@keyframes flash {
+  0% { opacity: 0; transform: scale(.3); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+.f3-halo {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 106, 74, .32) 0%, rgba(255, 106, 74, .16) 45%, rgba(255, 106, 74, 0) 72%);
+  animation: breathe 2.6s ease-in-out infinite;
+  transition: opacity .3s;
+}
+.f3-halo--in { background: radial-gradient(circle, rgba(255, 140, 110, .38), rgba(255, 106, 74, 0) 70%); animation-delay: .4s; }
+@keyframes breathe { 50% { transform: scale(1.12); opacity: .7; } }
+
+.lamp {
+  border: 0; background: none; cursor: pointer; padding: 0;
+  transition: transform .4s var(--ease-out), opacity .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+img.u { object-fit: cover; }
+.lamp svg, .panel-lamp { display: block; overflow: visible; }
+.lamp svg { width: 100%; height: 100%; }
+.lamp { --dome: var(--orange); --stand: #9c9c9c; }
+.is-lit .lamp { --dome: url(#litDome); --stand: #5a4038; }
+.panel-lamp { --dome: var(--orange); --stand: #fff; }
+.lamp:hover { transform: scale(1.05); }
+.lamp:active { transform: scale(.94); }
+.lamp:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; border-radius: 12px; }
+.light-up {
+  color: var(--orange); font-family: "Jost", "Pretendard", sans-serif; font-weight: 500;
+  font-size: calc(74 * var(--u)); line-height: 1.1; letter-spacing: .32em;
+  transition: opacity .5s ease, transform 1s var(--ease-out);
+  pointer-events: none;
+}
+.is-lit .f3-halo { opacity: 0; }
+.is-lit .lamp { opacity: 0; pointer-events: none; transform: none; transition: opacity .6s ease .45s; }
+.is-lit .light-up { opacity: 0; transform: translateX(calc(200 * var(--u))); }
+
+/* ---------- Frame 5: page ---------- */
+.page {
+  position: relative;
+  height: calc(51750 * var(--u) + 50vh);   /* ends with the explore button in the middle of the screen */
+  overflow: hidden;   /* full width: background and shapes run to the window edges; only the content is inset */
+}
+.bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    #ffffff 0, #fffdf3 calc(2500 * var(--u)), #fff9d2 calc(6000 * var(--u)),
+    #fdefb0 calc(10600 * var(--u)), #fbe590 calc(13100 * var(--u)), #f8d974 calc(15400 * var(--u)),
+    /* long, soft hand-over from sand yellow to blue: peach → lilac → periwinkle (no muddy brown band) */
+    #f6c98c calc(16000 * var(--u)), #eab4a6 calc(16600 * var(--u)), #c9a6c8 calc(17200 * var(--u)),
+    #9b98e2 calc(17800 * var(--u)), #6a7df2 calc(18400 * var(--u)), #4456ef calc(19200 * var(--u)),
+    #4a5cf5 calc(20200 * var(--u)), #6474ff calc(21200 * var(--u)), #a9b3ff calc(22700 * var(--u)),
+    #e5e8ff calc(23700 * var(--u)), #fff calc(24400 * var(--u)), #fff 100%);
+}
+
+
+/* logo & character sit above the intro layer */
+.logo, .tagline { pointer-events: none; }
+.logo { z-index: 8; opacity: 0; transition: opacity .9s cubic-bezier(.33,1,.68,1) .25s; }
+.is-lit .logo { opacity: 1; }
+
+/* character: one element, Blender flight frames; JS sets its box, CSS does the pop-in */
+.char-pos { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9; pointer-events: none; }
+.char-pos.is-behind { z-index: 7; }  /* Frame 5: character sits behind the logo */
+.char-fly { display: block; width: 100%; height: 100%; opacity: 0;
+  transform: translateY(calc(600 * var(--u))) scale(.4) rotate(-10deg);
+  transition: transform 1.5s var(--ease-out) .15s, opacity .7s ease .15s; }
+.is-lit .char-fly { opacity: 1; transform: none; }
+
+.tagline {
+  /* centred on the same full-width grid as the logo (not the page box, which shrinks when the scrollbar appears) */
+  z-index: 7; left: 0; width: calc(7749 * var(--u)); text-align: center;
+  font-family: "Jost", sans-serif; font-weight: 400;
+  font-size: calc(119 * var(--u)); letter-spacing: .3em; text-indent: .3em; color: #1d1d22;
+  opacity: 0; transform: translateY(calc(80 * var(--u)));
+  transition: opacity 1.2s ease 1.4s, transform 1.6s var(--ease-out) 1.4s;
+}
+.is-f5 .tagline { opacity: 1; transform: none; }
+/* shapes */
+.shapes { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.shape {
+  position: absolute; will-change: transform, opacity;
+  opacity: 0;
+}
+.shape img { width: 100%; height: 100%; display: block; filter: blur(calc(var(--blur, 0) * var(--u))); animation: bob var(--bob, 6s) ease-in-out infinite; animation-delay: var(--bobd, 0s); }
+@keyframes bob {
+  50% { transform: translateY(calc(var(--amp, 60) * var(--u))) rotate(var(--spin, 4deg)); }
+}
+
+/* copy */
+.verb { font-weight: 600; font-size: calc(175 * var(--u)); letter-spacing: -.02em; color: #1d1d22; z-index: 4; white-space: nowrap; }
+.verb--big { font-weight: 500; font-size: calc(390 * var(--u)); }
+.verb--mid { font-size: calc(280 * var(--u)); }   /* 섞고: between 붓고 (175) and 무너뜨리는 (390) */
+.title { left: 0; width: calc(7749 * var(--u)); text-align: center; color: #fff; z-index: 4; line-height: 1.05; }
+.title-sub { display: block; font-weight: 300; font-size: calc(340 * var(--u)); }
+.title-main { display: block; font-weight: 800; font-size: calc(470 * var(--u)); letter-spacing: -.01em; }
+
+.room { z-index: 2; }
+.block { z-index: 4; }
+.pill {
+  display: inline-block; background: var(--orange); color: #fff; font-weight: 600;
+  font-size: calc(86 * var(--u)); padding: calc(40 * var(--u)) calc(110 * var(--u));
+  border-radius: 999px; box-shadow: 0 calc(16 * var(--u)) calc(40 * var(--u)) rgba(255, 106, 74, .35);
+}
+.head {
+  font-weight: 800; font-size: calc(540 * var(--u)); letter-spacing: -.03em; line-height: 1;
+  margin-top: calc(70 * var(--u)); display: flex; align-items: center; gap: calc(190 * var(--u));
+}
+.bar { display: inline-block; width: calc(217 * var(--u)); height: calc(492 * var(--u)); background: var(--orange); }
+.head--under { position: relative; padding-bottom: calc(60 * var(--u)); }
+.head--under::after {
+  content: ""; position: absolute; right: 0; bottom: calc(-40 * var(--u));
+  width: calc(900 * var(--u)); height: calc(110 * var(--u)); background: var(--orange);
+}
+.desc { width: calc(var(--w) * var(--u)); margin-top: calc(160 * var(--u)); font-weight: 300; font-size: calc(124 * var(--u)); line-height: 1.5; color: #444; word-break: keep-all; white-space: nowrap; }  /* lines are broken by hand: no orphans / widows */
+.row { display: flex; align-items: center; gap: calc(160 * var(--u)); }
+.row .desc { margin-top: calc(40 * var(--u)); }
+
+.panel { z-index: 2; overflow: hidden; }
+.panel--dark { background: #d0d0d0; }   /* lights off: grey logo panel, dark lamp panel */
+.panel--grey { background: #2a2b38; }
+.logo-mono { filter: invert(1); object-fit: fill; }
+.logo-dot { border-radius: 50%; background: var(--orange); }
+.swatches { position: absolute; left: 0; right: 0; bottom: 0; height: calc(1292 * var(--u)); display: flex; }
+.swatches i { flex: 1; }
+.swatches i:nth-child(1) { background: var(--orange); }
+.swatches i:nth-child(2) { background: var(--blue); }
+.swatches i:nth-child(3) { background: var(--lime); }
+.swatches i:nth-child(4) { background: var(--pink); }
+.swatches i:nth-child(5) { background: var(--cyan); }
+.pair { z-index: 3; }
+
+/* reveal on scroll */
+.reveal { opacity: 0; translate: 0 calc(260 * var(--u)); transition: opacity 1.7s ease, translate 2.3s var(--ease-out); }
+.reveal.in { opacity: 1; translate: 0 0; }
+.pair--b.reveal { transition-delay: .15s; }
+
+.scroll-hint {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+  font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: .4em; color: #1d1d22;
+  opacity: 0; transition: opacity .6s; z-index: 9; pointer-events: none;
+}
+.scroll-hint::after {
+  content: ""; display: block; width: 1px; height: 34px; margin: 10px auto 0; background: currentColor;
+  animation: hint 1.6s ease-in-out infinite; transform-origin: top;
+}
+@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.is-ready .scroll-hint { opacity: .7; }
+.is-scrolled .scroll-hint { opacity: 0; }
+
+/* ---------- verbs: 쌓고 / 붓고 / 섞고 / 무너뜨리는 ---------- */
+.verb[data-fx].reveal { opacity: 1; translate: none; }
+.verb .ch { display: inline-block; white-space: pre; }
+/* 쌓고: letters drop in one by one and land with a little squash */
+.verb[data-fx="stack"] .ch { opacity: 0; transform-origin: 50% 100%; }
+.verb[data-fx="stack"].in .ch { animation: stackDrop 1.4s calc(.2s + var(--i) * .38s) both; }
+@keyframes stackDrop {
+  0% { opacity: 0; transform: translateY(-3.4em); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  8% { opacity: 1; }
+  58% { transform: translateY(0); animation-timing-function: ease-out; }
+  70% { transform: translateY(0) scale(1.14, .82); }
+  84% { transform: translateY(-.14em) scale(.95, 1.05); }
+  100% { opacity: 1; transform: none; }
+}
+/* 붓고: an outline that fills up like liquid (the wavy surface is drawn by main.js) */
+.verb[data-fx="pour"] .pour-base { color: transparent; -webkit-text-stroke: calc(4 * var(--u)) rgba(29, 29, 34, .35); opacity: 0; transition: opacity .9s; }
+.verb[data-fx="pour"].in .pour-base { opacity: 1; }
+.verb[data-fx="pour"] .pour-fill { position: absolute; left: 0; top: 0; color: #1d1d22; clip-path: inset(100% 0 0 0); }
+/* 섞고: letters swirl around the word's centre like being stirred, then settle */
+.verb[data-fx="mix"] .ch { opacity: 0; transform-origin: var(--ox) 50%; }
+.verb[data-fx="mix"].in .ch { animation: mixIn 2.6s cubic-bezier(.2,.7,.2,1) calc(.2s + var(--i) * .16s) both; }
+@keyframes mixIn {
+  0% { opacity: 0; transform: rotate(var(--spin0)) scale(.35); }
+  25% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+/* 무너뜨리는: appears whole, then the letters give way one after another, more and more */
+.verb[data-fx="crumble"] .ch { opacity: 0; transform-origin: 50% 100%; }
+.verb[data-fx="crumble"].in .ch {
+  animation: crumbleIn .7s ease-out calc(var(--i) * .06s) both, crumble 1.1s calc(.4s + var(--i) * .14s) both;
+}
+@keyframes crumbleIn { from { opacity: 0; transform: translateY(.3em); } to { opacity: 1; transform: none; } }
+@keyframes crumble {
+  0% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
+  18% { opacity: 1; transform: rotate(calc(var(--rot) * -.08)); animation-timing-function: cubic-bezier(.5,0,1,.6); }
+  70% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); animation-timing-function: ease-out; }
+  82% { opacity: 1; transform: translate(var(--dx), calc(var(--dy) - .06em)) rotate(calc(var(--rot) * .94)); animation-timing-function: ease-in; }
+  100% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+}
+
+/* ---------- flyby under the title ---------- */
+.flight { position: absolute; left: var(--mx); top: 0; width: calc(7749 * var(--u)); height: calc(43000 * var(--u)); z-index: 3; pointer-events: none; overflow: visible; }
+/* white line; the soft blue halo keeps it visible where the page turns white */
+.flight path { stroke: url(#trailFade); stroke-width: 80; stroke-linecap: round; filter: drop-shadow(0 0 calc(28 * var(--u)) rgba(90, 110, 255, .55)); }
+.flyby { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.flyby.on { opacity: 1; }
+.flyby img { display: block; width: 100%; height: 100%; }
+.sparkles { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+/* crisp round dots (no blur), white / light yellow, sparse */
+.spark { position: absolute; width: calc(var(--s) * var(--u)); height: calc(var(--s) * var(--u)); margin: calc(var(--s) * -.5 * var(--u)) 0 0 calc(var(--s) * -.5 * var(--u));
+  border-radius: 50%; background: var(--c);
+  animation: twinkle 2.2s cubic-bezier(.25,.6,.3,1) forwards; }
+@keyframes twinkle {
+  0% { opacity: 0; transform: scale(.3); }
+  25% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(.6); }
+}
+
+/* ---------- orange bar sweeping across AIMLESS / NAMELESS ---------- */
+.sweep { position: relative; }
+.head-txt { position: relative; z-index: 1; }
+.sweep .bar { position: absolute; top: 50%; translate: 0 -50%; left: calc(var(--tw, 0px) + 190 * var(--u)); }
+.block.in .sweep .bar { animation: sweepBar 2.4s cubic-bezier(.65,0,.35,1) .8s both; }
+@keyframes sweepBar {
+  0% { left: calc(-60 * var(--u)); width: calc(40 * var(--u)); }
+  45% { left: calc(var(--tw) * .14); width: calc(var(--tw) * .86 + 80 * var(--u)); }
+  100% { left: calc(var(--tw) + 190 * var(--u)); width: calc(217 * var(--u)); }
+}
+.block.in .head--under::after { animation: sweepLine 2.4s cubic-bezier(.65,0,.35,1) .8s both; }
+@keyframes sweepLine {
+  0% { right: calc(100% - 0px); width: 0; }
+  45% { right: 0; width: 100%; }
+  100% { right: 0; width: calc(900 * var(--u)); }
+}
+
+/* ---------- NAMELESS lamps: click → flicker → dark panel, light on ---------- */
+/* colours change instantly: the circle reveal in main.js does the smoothing */
+.lit-panel.is-dark { background-color: #2a2b38; }   /* one dark colour for every dark panel, lit or not */
+.panel--dark.lit-panel.is-dark { background-color: #2a2b38; }
+.panel-switch { border: 0; padding: 0; background: none; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; transition: transform .3s var(--ease-out); }
+.panel-switch:hover { transform: scale(1.04); }
+.panel-switch:active { transform: scale(.95); }
+.panel-switch:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; border-radius: 12px; }
+.panel-switch .panel-lamp { width: 100%; height: 100%; }
+.lit-panel.is-on .panel-lamp { --dome: url(#litDome); --stand: #5a4038; filter: drop-shadow(0 0 calc(60 * var(--u)) rgba(255, 210, 80, .9)); }
+.panel--grey.lit-panel.is-on .panel-lamp { --stand: #fff; }
+.panel--dark.lit-panel.is-on .panel-lamp { filter: none; }   /* no drop-shadow outline round the logo lamp; the panel glow lights it */
+/* lights off the logo panel is grey, so the logo text is black; it turns white again when the panel goes dark */
+.panel--dark .logo-mono { filter: brightness(0); }
+.panel--dark.lit-panel.is-dark .logo-mono { filter: invert(1); }
+/* two screens swap on click: whichever panel is grey has a black lamp stand; the lamp panel can turn grey too */
+.panel--dark.lit-panel:not(.is-dark) .panel-lamp { --stand: #000; }
+/* the logo picture has its own lamp erased (logo_white_nolamp.png), so the svg lamp is the only one: nothing peeks out */   /* hides the thin edge of the logo's own dome behind the lamp */
+.panel--grey.lit-panel.is-light { background-color: #d0d0d0; }
+/* screen swap: each panel's new look is revealed by a circle growing from its lamp (clip-path set in main.js) */
+.panel--dark.lit-panel { view-transition-name: nl-logo; }
+.panel--grey.lit-panel { view-transition-name: nl-lamp; }
+::view-transition-old(nl-logo), ::view-transition-new(nl-logo),
+::view-transition-old(nl-lamp), ::view-transition-new(nl-lamp) { animation: none; mix-blend-mode: normal; height: 100%; }
+::view-transition-group(nl-logo), ::view-transition-group(nl-lamp) { animation-duration: 0s; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+.panel--grey.lit-panel.is-light .panel-lamp { --stand: #000; }
+.panel-glow { border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .06s;
+  background: radial-gradient(circle, rgba(255, 228, 140, .75) 0%, rgba(255, 190, 70, .35) 35%, rgba(255, 170, 60, 0) 70%); }
+.lit-panel.is-on .panel-glow { opacity: 1; }
+.lit-panel.is-on .logo-dot { background: radial-gradient(circle at 50% 40%, #fff645, #ffb01f); box-shadow: 0 0 calc(80 * var(--u)) calc(30 * var(--u)) rgba(255, 200, 60, .6); }
+
+/* ---------- POINTLESS ---------- */
+.target { width: calc(404 * var(--u)); height: calc(404 * var(--u)); fill: var(--orange); overflow: visible; }
+.target .target-gap { fill: #fff; }
+/* the target spins in, then sends out one ripple — like a point being marked and let go */
+.block.in .target { animation: targetIn 1.3s cubic-bezier(.3,1.5,.5,1) .7s both; }
+.block.in .target::after { content: none; }
+@keyframes targetIn { from { transform: scale(0) rotate(-200deg); } to { transform: none; } }
+.target-ping { position: absolute; border-radius: 50%; border: calc(30 * var(--u)) solid var(--orange); pointer-events: none;
+  animation: ping 1.4s ease-out forwards; }
+@keyframes ping { from { transform: scale(.4); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
+.sandbox { z-index: 3; }
+.pl-char { z-index: 5; opacity: 0; will-change: transform; }
+.pl-char.landed { opacity: 1; }   /* the idle motion is in the rendered frames */
+.pl-desc { z-index: 4; }
+/* ABOUT: centred intro copy + the full sandbox room */
+.about-copy { z-index: 4; margin: 0; text-align: center; font-weight: 300; font-size: calc(104 * var(--u)); line-height: 1.6; color: #2a2a30; word-break: keep-all; white-space: nowrap; }
+.about-copy b { font-weight: 700; color: #1d1d22; }
+.about-room { z-index: 3; object-fit: contain; filter: brightness(.9); }   /* a touch dimmer */
+
+/* ---------- ending: guide line → "UNTITLED 더 알아가기" ---------- */
+.guide { z-index: 4; pointer-events: none; }
+.guide-line { position: absolute; inset: 0; transform-origin: top; transform: scaleY(var(--p, 0));
+  background: linear-gradient(180deg, rgba(255, 106, 74, 0), var(--orange));   /* fades in from nothing down to the button */
+  border-radius: 999px; }
+.explore { z-index: 7; display: flex; justify-content: center; }
+.explore-btn { scale: var(--bs, .8); }
+/* warm light rising from the bottom of the screen: a soft linear wash that fades in with the scroll (main.js sets --k 0..1) */
+.end-burst { position: fixed; inset: 0; z-index: 6; pointer-events: none; opacity: var(--k, 0);
+  background: linear-gradient(to top, rgba(255, 212, 128, .55) 0%, rgba(255, 224, 160, .38) 22%, rgba(255, 236, 196, .22) 45%, rgba(255, 246, 226, .1) 70%, rgba(255, 255, 255, 0) 100%); }
+.explore-btn {
+  position: relative; display: inline-flex; align-items: center;
+  padding: calc(62 * var(--u)) calc(150 * var(--u));
+  background: var(--orange); color: #fff; text-decoration: none; border-radius: 999px;
+  font-weight: 700; font-size: max(13px, calc(86 * var(--u))); letter-spacing: -.01em;
+  box-shadow: 0 calc(30 * var(--u)) calc(80 * var(--u)) rgba(255, 106, 74, .4);
+  transition: transform .35s var(--ease-out), box-shadow .35s, scale .9s cubic-bezier(.22, 1, .36, 1);   /* scroll steps glide instead of jumping */
+}
+/* pops in, then breathes a ring so the eye lands on it */
+.explore.in { animation: explorePop .9s cubic-bezier(.3,1.6,.5,1) .5s both; }   /* on the wrapper, so the hover flicker on the button never restarts it */
+.explore-btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--orange); opacity: 0; pointer-events: none; }
+.explore.in .explore-btn::after { animation: exploreRing 2.2s ease-out 1.4s infinite; }
+@keyframes explorePop { from { transform: scale(.6); } to { transform: none; } }
+@keyframes exploreRing { from { transform: scale(1); opacity: .7; } to { transform: scale(1.25, 1.6); opacity: 0; } }
+.explore-btn:hover { transform: translateY(-3px); box-shadow: 0 calc(40 * var(--u)) calc(100 * var(--u)) rgba(255, 106, 74, .5); }
+.explore-btn:focus-visible { outline: 2px solid rgba(255, 106, 74, .6); outline-offset: 5px; }   /* keyboard focus: soft orange ring, not a black frame */
+/* hover: flickers like a light being switched on, then stays lit */
+.explore.in .explore-btn:hover { animation: btnFlicker .9s linear forwards; }
+@keyframes btnFlicker {
+  0%   { filter: brightness(1);    box-shadow: 0 calc(30 * var(--u)) calc(80 * var(--u)) rgba(255, 106, 74, .4); }
+  8%   { filter: brightness(1.35); box-shadow: 0 0 calc(160 * var(--u)) calc(40 * var(--u)) rgba(255, 196, 90, .85); }
+  16%  { filter: brightness(.92);  box-shadow: 0 calc(30 * var(--u)) calc(80 * var(--u)) rgba(255, 106, 74, .3); }
+  26%  { filter: brightness(1.3);  box-shadow: 0 0 calc(160 * var(--u)) calc(40 * var(--u)) rgba(255, 196, 90, .8); }
+  32%  { filter: brightness(.95);  box-shadow: 0 calc(30 * var(--u)) calc(80 * var(--u)) rgba(255, 106, 74, .3); }
+  48%  { filter: brightness(1.25); box-shadow: 0 0 calc(160 * var(--u)) calc(40 * var(--u)) rgba(255, 196, 90, .75); }
+  54%  { filter: brightness(1.05); box-shadow: 0 0 calc(80 * var(--u)) calc(20 * var(--u)) rgba(255, 196, 90, .45); }
+  70%, 100% { filter: brightness(1.18); box-shadow: 0 0 calc(200 * var(--u)) calc(50 * var(--u)) rgba(255, 196, 90, .8); }
+}
+.no-anim .pl-char { opacity: 1; }
+.no-anim .verb .ch { opacity: 1; }
+.no-anim *, .no-anim *::before { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+}

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1351.27" height="1352.27" viewBox="0 0 1351.27 1352.27" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="LIQUID glow" filter="url(#filter0_f_0_16)">
+<ellipse cx="675.633" cy="676.133" rx="587.5" ry="588" fill="url(#paint0_radial_0_16)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_16" x="0" y="0" width="1351.27" height="1352.27" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="44.0663" result="effect1_foregroundBlur_0_16"/>
+</filter>
+<radialGradient id="paint0_radial_0_16" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(675.633 676.133) scale(587.5 588)">
+<stop stop-color="#3DC7F0" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#3DC7F0" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

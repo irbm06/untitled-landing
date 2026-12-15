@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1317.27" height="1338.27" viewBox="0 0 1317.27 1338.27" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="CLAY glow" filter="url(#filter0_f_0_14)">
+<ellipse cx="658.633" cy="669.133" rx="570.5" ry="581" fill="url(#paint0_radial_0_14)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_14" x="0" y="0" width="1317.27" height="1338.27" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="44.0663" result="effect1_foregroundBlur_0_14"/>
+</filter>
+<radialGradient id="paint0_radial_0_14" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(658.633 669.133) scale(570.5 581)">
+<stop stop-color="#F25ED4" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#F25ED4" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

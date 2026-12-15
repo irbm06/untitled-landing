@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNTITLED — 온라인 모래상자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="nav.css?v=4">
+</head>
+<body class="is-intro">
+
+<!-- lamp drawn from the Figma icon (viewBox matches the 1286×1011 lamp group) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="litDome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a1f"/>
+      <stop offset=".55" stop-color="#ffd52e"/>
+      <stop offset="1" stop-color="#fff645"/>
+    </linearGradient>
+    <symbol id="lampIcon" viewBox="0 0 772 608">
+      <path style="fill:var(--dome)" fill-rule="evenodd" d="M207,260 A179,245 0 0 1 565,260 Z M387,170 L371,260 L403,260 Z"/>
+      <!-- optional rim (only the logo panel sets --dome-pad): covers the logo artwork's own dome edge peeking out behind -->
+      <path style="fill:none;stroke:var(--dome);stroke-width:var(--dome-pad,0)" d="M207,260 A179,245 0 0 1 565,260"/>
+      <path style="fill:var(--stand)" fill-rule="evenodd" d="M371,260 L403,260 L420,342 A121,80 0 0 1 507,420 L265,420 A121,80 0 0 1 352,342 Z M340,392 A47,22 0 0 1 434,392 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Frame 3 / Frame 4: fixed intro layer (navy room, lamp, light) -->
+<div class="intro" id="intro" aria-hidden="false">
+  <div class="intro-glow" id="glow"></div>
+  <!-- soft light falling straight down from the lamp, in the glow's own colour -->
+  <div class="intro-cone"></div>
+  <div class="flash" id="flash"></div>
+
+  <div class="f3-halo u" style="--x:3218;--y:1745;--w:823;--h:823"></div>
+  <div class="f3-halo f3-halo--in u" style="--x:3342;--y:1860;--w:575;--h:575"></div>
+  <button class="lamp u" id="lamp" style="--x:3180;--y:1854;--w:900;--h:708" aria-label="전등 켜기">
+    <svg viewBox="0 0 772 608"><use href="#lampIcon"/></svg>
+  </button>
+  <p class="light-up u" id="lightUp" style="--x:4117;--y:1947">LIGHT<br>UP!</p>
+</div>
+
+<main class="page" id="page">
+  <!-- Frame 5 background -->
+  <div class="bg"></div>
+  <!-- logo (lit lamp version) + character (Blender flight frames, last frame stays as the Frame 5 character) -->
+  <img class="logo u" id="logo" src="assets/logo_lit.webp" alt="UNTITLED" style="--x:1831;--y:1771;--w:4101;--h:726">
+  <div class="char-pos" id="charPos"><img class="char-fly" id="charFly" src="assets/fly/fly_0001.webp" alt="모래상자 캐릭터"></div>
+  <p class="tagline u" id="tagline" style="--x:0;--w:7749;--y:2428">A SPACE WITHOUT RULES</p>
+
+  <!-- matte 3D shapes are injected here -->
+  <div class="shapes" id="shapes"></div>
+
+  <!-- hero copy -->
+  <p class="verb reveal u" data-fx="stack" style="--x:3072;--y:5462">쌓고,</p>
+  <p class="verb reveal u" data-fx="pour" style="--x:4821;--y:8542">붓고,</p>
+  <p class="verb verb--mid reveal u" data-fx="mix" style="--x:3255;--y:11972">섞고,</p>
+  <p class="verb verb--big reveal u" data-fx="crumble" style="--x:4379;--y:14786">무너뜨리는</p>
+  <h1 class="title reveal u" style="--x:0;--w:7749;--y:18328">
+    <span class="title-sub">온라인 모래상자</span>
+    <span class="title-main">UNTITLED</span>
+  </h1>
+
+  <!-- the character flies by again under the title, drawing a white trail (scroll-linked) -->
+  <svg class="flight" id="flight" viewBox="0 0 7749 43000" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <!-- the trail fades out from the top as the character moves away (y1/y2 follow it, set in main.js) -->
+      <linearGradient id="trailFade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+      </linearGradient>
+    </defs>
+    <path id="flightPath" d="M2950,19875 C2500,20300 1980,20800 2050,21250 C2120,21850 3000,22500 4500,23100 C6000,23700 7020,24400 6950,25200 C6900,25800 6300,26050 5700,26150" fill="none"/>
+  </svg>
+  <div class="flyby" id="flyby" aria-hidden="true"><img id="flybyImg" src="assets/fly/fly_0001.webp" alt=""></div>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <!-- AIMLESS: empty room first, the shapes pour in (Blender frames, see aimless_drop.blend) -->
+  <img class="room reveal u" id="aimlessRoom" src="assets/aimless/drop_0001.webp?v=3" alt="도형이 쏟아져 쌓인 방" style="--x:237;--y:25244;--w:3522;--h:3695">
+  <section class="block reveal u" style="--x:3960;--y:26425">
+    <span class="pill">목적 없는 창작</span>
+    <h2 class="head sweep"><span class="head-txt">AIMLESS</span><i class="bar"></i></h2>
+    <p class="desc" style="--w:3400">정해진 목표도, 완성해야 할 결과물도 없어요.<br>도형을 쌓고, 액체를 붓고, 섞고, 무너뜨리며<br>손이 가는 대로 놀면 돼요.<br>무엇을 만들지 몰라도 괜찮아요.<br>무너지는 순간까지 놀이의 일부니까요.</p>
+  </section>
+
+  <!-- NAMELESS -->
+  <section class="block reveal u" style="--x:400;--y:30940">
+    <span class="pill">이름 없는 캔버스</span>
+    <div class="row">
+      <h2 class="head head--under sweep"><span class="head-txt">NAMELESS</span></h2>
+      <p class="desc" style="--w:3900">만든 것에 이름을 붙이지 않아도 돼요. 제목도, 점수도, 평가도 없는 캔버스에서<br>지금 이 순간의 모양을 그대로 남겨두세요. 이름이 없으니까 무엇이든 될 수 있어요.</p>
+    </div>
+  </section>
+  <!-- click the lamp: it flickers, the panel goes dark and the light comes on -->
+  <div class="panel panel--dark lit-panel reveal u" style="--x:400;--y:32104;--w:4306;--h:2583">
+    <i class="panel-glow u" style="--x:1350;--y:700;--w:1200;--h:1200"></i>
+    <i class="panel-glow panel-glow--dot u" style="--x:2986;--y:1007;--w:600;--h:600"></i>
+    <img src="assets/logo_white_nolamp.png" alt="UNTITLED 로고" class="logo-mono u" style="--x:488;--y:997;--w:3330;--h:592">
+    <button class="panel-switch u" style="--x:1583;--y:1073;--w:733;--h:577" aria-label="로고 전등 켜기">
+      <svg class="panel-lamp" viewBox="0 0 772 608" aria-hidden="true"><use href="#lampIcon"/></svg>
+    </button>
+    <i class="logo-dot u" style="--x:3228;--y:1249;--w:116;--h:116"></i>
+  </div>
+  <div class="panel panel--grey lit-panel reveal u" style="--x:4806;--y:32104;--w:2543;--h:2606">
+    <i class="panel-glow u" style="--x:370;--y:-250;--w:1800;--h:1800"></i>
+    <button class="panel-switch u" style="--x:613;--y:266;--w:1315;--h:1036" aria-label="전등 켜기">
+      <svg class="panel-lamp" viewBox="0 0 772 608" aria-hidden="true"><use href="#lampIcon"/></svg>
+    </button>
+    <div class="swatches"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- POINTLESS: three friends fly in from different directions and gather round the sandbox -->
+  <section class="block reveal u" style="--x:3925;--y:36892">
+    <span class="pill">가치에서 벗어난</span>
+    <h2 class="head"><span class="head-txt">POINTLESS</span>
+      <svg class="target" viewBox="0 0 404 404" aria-hidden="true"><circle cx="202" cy="202" r="202"/><circle class="target-gap" cx="202" cy="202" r="128"/><circle cx="202" cy="202" r="86"/></svg>
+    </h2>
+  </section>
+  <img class="sandbox reveal u" id="sandbox" src="assets/pointless/sandbox.webp" alt="장난감 도형이 묻힌 모래상자" style="--x:2272;--y:37569;--w:3729;--h:3729">
+  <!-- 3D renders: a fly-in sequence (spins in, lid flapping, lands with a squash) then an idle loop -->
+  <img class="pl-char u" data-char="happy" data-from="-1350,-2070 -2430,-630 -1170,225" src="assets/pointless/3d/happy_fly_35.webp?v=3" alt="웃는 캐릭터" style="--x:1600;--y:38023;--w:1755;--h:1755">
+  <img class="pl-char u" data-char="calm" data-from="-2430,2340 -2340,270 -900,225" src="assets/pointless/3d/calm_fly_35.webp?v=3" alt="눈을 감은 캐릭터" style="--x:2530;--y:38868;--w:1980;--h:1980">
+  <img class="pl-char u" data-char="wow" data-from="2430,-2160 1980,-225 720,180" src="assets/pointless/3d/wow_fly_35.webp?v=3" alt="놀란 캐릭터" style="--x:4432;--y:38098;--w:1980;--h:1980">
+  <p class="desc pl-desc reveal u" style="--x:433;--y:40822;--w:3600">놀이터에서 친구들과 이유 없이 모였던 것처럼, 이유 없이 모여요.<br>누가 더 잘했는지보다는 함께 놀았다는 기억만 남아요.</p>
+
+  <!-- ending -->
+  <!-- a dashed line draws itself down as you scroll and lands on the button; the page ends with it centred -->
+  <!-- ABOUT: what UNTITLED is, with the full sandbox room (Figma Page 3 · 147:944 / 147:942) -->
+  <p class="about-copy reveal u" style="--x:0;--y:44100;--w:7749"><b>UNTITLED</b>는 모래, 액체, 고체, 점토, 드로잉 다섯 가지 재료로 <b>자유롭게 창작하는 3D 샌드박스 서비스</b>입니다.<br>미션도, 점수도, 완성의 기준도 없어요.<br><b>만든 것에 이름을 붙이지 않아도 되는 곳</b>, 어디보다 자유로운 온라인 모래놀이 공간이에요.</p>
+  <img class="about-room reveal u" src="assets/explore/room_about.webp?v=1" alt="여러 도형과 캐릭터가 들어 있는 3D 모래상자" loading="lazy" style="--x:2461;--y:44750;--w:3400;--h:2956">
+
+  <div class="guide u" id="guide" style="--x:3867;--y:47850;--w:14;--h:3680" aria-hidden="true"><i class="guide-line"></i></div>
+  <!-- scrolling to the very end: a warm yellow glow swells up under the button and the button pops bigger -->
+  <div class="end-burst" id="endBurst" aria-hidden="true"></div>
+  <section class="explore reveal u" id="explore" style="--x:0;--w:7749;--y:51630">
+    <a class="explore-btn" href="material.html" aria-label="UNTITLED 더 알아가기">
+      <span>UNTITLED 더 알아가기</span>
+    </a>
+  </section>
+
+  <div class="scroll-hint" id="scrollHint">SCROLL</div>
+</main>
+
+<script src="main.js?v=43"></script>
+<script src="nav.js?v=4"></script>
+</body>
+</html>

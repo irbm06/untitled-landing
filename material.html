@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATERIAL — UNTITLED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@300;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link rel="stylesheet" href="material.css?v=27">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css?v=4">
+</head>
+<body class="mt is-enter">
+<!-- merges the liquid drops into one gooey body -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur id="gooBlur" in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></svg>
+
+<!-- Frame 7 / 물성 섹션 (Figma 153:10), split into two laptop-sized screens.
+     Screen 1: the five materials around the centre sphere (Figma y 100–4050). -->
+<main class="mt-screen mt-ring" id="ring">
+  <div class="mt-canvas" data-w="7749" data-h="4400">
+    <span class="mt-tag u" style="--x:803;--y:1579">5가지 재료</span>
+    <h1 class="mt-title u" style="--x:803;--y:1733">MATERIAL</h1>
+
+    <img class="mt-cglow u" src="assets/frame7/glow_center.svg" alt="" style="--x:3746.4;--y:1052.4;--w:2350.2;--h:2350.2">
+    <img class="mt-centre u" id="centre" src="assets/frame7/m_center.png" alt="5가지 재료, 6가지 성질. 재료를 고르고 성질을 바꾸면 움직임이 달라져요." style="--x:4594;--y:1688;--w:801;--h:797">
+    <!-- the same Blender models, live in 3D (three-scene.js); the pictures above/below stay as click areas -->
+    <canvas class="ring3d" id="ring3d" aria-hidden="true"></canvas>
+
+    <!-- each material sits on its own centre (data-cx/cy); glow, picture and label are placed relative to it -->
+    <div class="mt-orbit" id="orbit">
+      <button class="mat" data-k="sand" data-cx="5044" data-cy="620" aria-label="SAND 모래 살펴보기">
+        <img class="mat-glow u" src="assets/frame7/glow_sand.svg" alt="" style="--x:-607.1;--y:-472.1;--w:1396.3;--h:1253.3">
+        <img class="mat-img u" src="assets/frame7/m_sand.png" alt="" style="--x:-871;--y:-533;--w:1742;--h:1066">
+        <span class="mat-label u" style="--x:-201.4;--y:603.2"><b>SAND</b><i style="color:#b98d3c">모래</i></span>
+      </button>
+      <button class="mat" data-k="liquid" data-cx="6157.5" data-cy="1598" aria-label="LIQUID 액체 살펴보기">
+        <img class="mat-glow u" src="assets/frame7/glow_liquid.svg" alt="" style="--x:-633.6;--y:-586.1;--w:1351.3;--h:1352.2">
+        <img class="mat-img u" src="assets/frame7/m_liquid.png" alt="" style="--x:-412.5;--y:-445;--w:825;--h:890">
+        <span class="mat-label u" style="--x:-79.1;--y:538.6"><b>LIQUID</b><i style="color:#6cb0c5">액체</i></span>
+      </button>
+      <button class="mat" data-k="solid" data-cx="5754" data-cy="3067.5" aria-label="SOLID 고체 살펴보기">
+        <img class="mat-glow u" src="assets/frame7/glow_solid.svg" alt="" style="--x:-724.2;--y:-613.7;--w:1430.3;--h:1344.4">
+        <img class="mat-img u" src="assets/frame7/m_solid.png" alt="" style="--x:-520;--y:-547.5;--w:1040;--h:1095">
+        <span class="mat-label u" style="--x:-141.2;--y:547.2"><b>SOLID</b><i style="color:#b7a8b7">고체</i></span>
+      </button>
+      <button class="mat" data-k="clay" data-cx="4258.5" data-cy="3165" aria-label="CLAY 점토 살펴보기">
+        <img class="mat-glow u" src="assets/frame7/glow_clay.svg" alt="" style="--x:-670.6;--y:-711.1;--w:1317.2;--h:1338.2">
+        <img class="mat-img u" src="assets/frame7/m_clay.png" alt="" style="--x:-394.5;--y:-324;--w:789;--h:648">
+        <span class="mat-label u" style="--x:-184.8;--y:449.7"><b>CLAY</b><i style="color:#f2a2dd">점토</i></span>
+      </button>
+      <button class="mat" data-k="drawing" data-cx="3836.5" data-cy="1579" aria-label="DRAWING 드로잉 살펴보기">
+        <img class="mat-glow u" src="assets/frame7/glow_drawing.svg" alt="" style="--x:-656.6;--y:-567.2;--w:1368.2;--h:1302.3">
+        <img class="mat-img u" src="assets/frame7/m_drawing.png" alt="" style="--x:-422.5;--y:-458;--w:845;--h:916">
+        <span class="mat-label u" style="--x:-348.5;--y:557.6"><b>DRAWING</b><i style="color:#8e92dc">드로잉</i></span>
+      </button>
+    </div>
+
+    <div class="mat-labels" id="labels"></div>
+
+    <p class="mt-hint u" style="--x:4534.69;--y:4230">재료를 눌러 안으로 들어가 보세요.</p>
+  </div>
+</main>
+
+<!-- the organic blob that grows out of the clicked material -->
+<div class="mt-blob" id="blob" aria-hidden="true"></div>
+
+<!-- Screen 2: the circle stage + detail (Figma y 5300–11500) -->
+<section class="mt-screen mt-detail" id="detail" aria-hidden="true">
+  <!-- the chosen material's neighbours on the ring, peeking in from top and bottom (orbs.js) -->
+  <canvas class="orbs" id="orbs" aria-hidden="true"></canvas>
+  <button class="mt-back" id="back" aria-label="재료 다시 고르기"><span aria-hidden="true">←</span> 재료</button>
+  <div class="mt-canvas" data-w="7749" data-h="6200">
+    <div class="st" id="stage">
+      <div class="st-disc u" tabindex="0" role="application" aria-label="재료를 떨어뜨려 보는 모래상자. Enter 키로 떨어뜨리기" style="--x:-485.2;--y:606.6;--w:4961.78;--h:4961.78">
+        <!-- a real 3D room inside a glass bubble (stage3d.js; room and pieces modelled in Blender) -->
+        <canvas class="st3d" id="stage3d"></canvas>
+        <p class="st-hint" id="stHint">꾹 누르고 있으면 액체가 흘러나와요</p>
+      </div>
+    </div>
+
+    <div class="sw u" id="switcher" role="tablist" aria-label="재료" style="--x:4821;--y:2227">
+      <button class="mini" role="tab" data-k="sand" aria-label="SAND"><span><img src="assets/frame7/mini_sprite.png" alt="" style="height:256.41%;left:-182.73%;top:-3.08%;width:454.55%"></span></button>
+      <button class="mini" role="tab" data-k="liquid" aria-label="LIQUID"><span><img src="assets/frame7/mini_sprite.png" alt="" style="height:306.75%;left:-127.32%;top:-88.65%;width:546.45%"></span></button>
+      <button class="mini" role="tab" data-k="solid" aria-label="SOLID"><span><img src="assets/frame7/mini_sprite.png" alt="" style="height:374.53%;left:-283.33%;top:-138.95%;width:666.67%"></span></button>
+      <button class="mini" role="tab" data-k="clay" aria-label="CLAY"><span><img src="assets/frame7/mini_sprite.png" alt="" style="height:293.26%;left:-158.33%;top:-175.95%;width:520.83%"></span></button>
+      <button class="mini" role="tab" data-k="drawing" aria-label="DRAWING"><span><img src="assets/frame7/mini_sprite.png" alt="" style="height:295.86%;left:-257.89%;top:-181.95%;width:526.32%"></span></button>
+    </div>
+
+    <div class="dt u" id="dt" style="--x:4833;--y:2621;--w:3055">
+      <h2 class="dt-name"><b id="dtName">LIQUID</b><i id="dtSub">액체</i></h2>
+      <p class="dt-desc" id="dtDesc">담기는 곳의 모양을 따라 퍼지고 흐르는 재료예요.<br>붓고, 고이고, 넘치고, 다른 재료와 섞여요.</p>
+      <button class="dt-clear" id="clear">모래상자 비우기</button>
+    </div>
+  </div>
+
+  <!-- scroll down: the five personalities (character.js) -->
+  <div class="ch" id="ch">
+    <header class="ch-head">
+      <span class="ch-tag">5가지 성질</span>
+      <h2 class="ch-title">CHARACTER</h2>
+    </header>
+    <div class="ch-run" id="chRun">
+      <div class="ch-sticky">
+        <div class="ch-ring" id="chRing" aria-hidden="true"></div>
+        <div class="ch-discs" id="chDiscs"></div>
+        <div class="ch-say" id="chSay" aria-hidden="true"></div>
+        <canvas class="ch3d" id="ch3d" aria-hidden="true"></canvas>
+        <div class="ch-text" id="chText" aria-live="polite">
+          <h3 class="ch-name"><i></i><b id="chName">LAZY</b></h3>
+          <p class="ch-ko"><span id="chKo">게으름</span><em id="chProp">중력</em></p>
+          <p class="ch-desc" id="chDesc">바닥에 축 늘어져 안 움직여요.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- the end of the detail: on to HOW TO PLAY, like the landing's "더 알아가기" -->
+    <div class="ch-burst" id="chBurst" aria-hidden="true"></div>
+    <div class="ch-end" id="chEnd">
+      <a class="ch-go" id="chGo" href="howto.html"><span>HOW TO PLAY 알아보기</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- the box character, rendered in Blender, follows the mouse -->
+<canvas class="cur3d" id="cur3d" aria-hidden="true"></canvas>
+<i class="cur-dot" id="curDot" aria-hidden="true"></i>
+<!-- what the character says over the centre sphere -->
+<div class="say" id="say" role="tooltip"><b>5가지 재료, 6가지 성질</b><span id="sayLine">재료를 고르고 성질을 바꾸면 움직임이 달라져요.</span></div>
+
+<script src="material.js?v=19"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/", "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js" } }</script>
+<script type="module" src="three-scene.js?v=16"></script>
+<script type="module" src="orbs.js?v=7"></script>
+<script type="module" src="character.js?v=26"></script>
+<script type="module" src="stage3d.js?v=8"></script>
+<script src="nav.js?v=4"></script>
+</body>
+</html>
