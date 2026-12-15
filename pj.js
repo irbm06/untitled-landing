@@ -157,7 +157,7 @@ function paint(a, b) {
   } else if (brush.k === 'SOLID') {    // tumbling blocks along the path
     travel += d;
     while (travel > 22 * u) {
-      travel -= 22 * u; const t = 1 - travel / Math.max(d, 1e-3), s = (15 + Math.random() * 9) * u;
+      travel -= 22 * u; const t = Math.min(1, Math.max(0, 1 - travel / Math.max(d, 1e-3))), s = (15 + Math.random() * 9) * u;
       put(solid, P(a.x + dx * t, a.y + dy * t, s), [s, s, s], [.5 + Math.random() * .5, .6 + Math.random() * .6, Math.random()], c);
     }
     grow(b.x, b.y, 28 * u);
@@ -174,7 +174,7 @@ cv.addEventListener('pointerdown', (e) => {
   e.preventDefault(); cv.setPointerCapture(e.pointerId);
   clearTimeout(idle); card.classList.remove('waiting');
   if (inked) pickBrush();              // a new stroke, a new material
-  drawing = true; last = at(e); travel = 99; pts = [last];
+  drawing = true; last = at(e); travel = 22 * U() + .01; pts = [last];   /* just enough for one block right under the pen */
   tube = (brush.k === 'LIQUID' || brush.k === 'DRAWING') ? tubeOf(brush.k, brush.c) : null;
   paint(last, { x: last.x + .5, y: last.y + .5 });
   inked = true; card.classList.add('has-ink');
