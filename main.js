@@ -425,6 +425,15 @@
       vt.finished.finally(lightUp);
     });
   }
+  // scrolling down to NAMELESS turns the light on by itself, once (the lamp still toggles it after that)
+  if (panelBtns.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      setTimeout(() => { if (scene === 'a' && !panelBusy) panelBtns[0].click(); }, 350);
+    }, { threshold: .6 });
+    io.observe(logoPanel);
+  }
 
   // ---------- POINTLESS: the target spins in and pings; three friends fly in to the sandbox ----------
   const target = document.querySelector('.target');
