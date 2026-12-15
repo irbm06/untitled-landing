@@ -230,11 +230,14 @@ function finish() {
     art.animate([{ scale: 1.35 }, { scale: .9 }, { scale: 1 }], { duration: 500, easing: 'ease-out' });
     sparkle(document.body, ex, ey, 16);
     logo.src = src; logo.alt = '내가 그린 그림'; logo.classList.add('is-art');   // the card's logo is the drawing too
+    png.href = src; png.tabIndex = 0;                                              // and it can be saved as a PNG
     setTimeout(() => card.classList.add('is-done'), 250);
   };
 }
+const png = document.getElementById('pjPng');
 document.getElementById('pjAgain').addEventListener('click', () => {
   card.classList.remove('is-done');
+  png.removeAttribute('href'); png.tabIndex = -1;
   setTimeout(() => { logo.src = LOGO; logo.alt = 'UNTITLED'; logo.classList.remove('is-art'); }, 400);
   if (art) { const a = art, L = lamp(); a.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = () => { a.remove(); L.querySelector('svg').style.visibility = ''; }; art = null; }
   bb = null; inked = false;
