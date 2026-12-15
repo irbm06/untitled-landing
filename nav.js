@@ -33,6 +33,7 @@
     e.preventDefault();
     if (document.body.classList.contains('nav-going')) return;
     document.body.classList.add('nav-going');
+    try { sessionStorage.setItem('ut-nav-home', '1'); } catch (_) {}   // index.html fades in from this navy instead of cutting
     setTimeout(() => { location.href = lamp.href; }, reduce ? 150 : 1150);
   });
   addEventListener('pageshow', () => document.body.classList.remove('nav-going', 'nav-lit'));   // coming back with the back button

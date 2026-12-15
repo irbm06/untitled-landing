@@ -33,3 +33,8 @@ body.nav-lit .site-nav a.nav-text:hover { color: #ff6949; }
 /* the lamp takes you home: the room fades to the landing's navy first, then the page changes */
 .nav-dark { position: fixed; inset: 0; z-index: 9992; pointer-events: none; background: #0b1145; opacity: 0; transition: opacity 1.1s cubic-bezier(.45, 0, .25, 1); }
 body.nav-going .nav-dark { opacity: 1; pointer-events: auto; }
+/* ...and the landing opens under the same navy, which lifts slowly so the room and its lamp come up out of the dark */
+html.from-nav::after { content: ''; position: fixed; inset: 0; z-index: 9993; pointer-events: none; background: #0b1145;
+  animation: nav-arrive 1.6s cubic-bezier(.45, 0, .25, 1) .15s both; }
+@keyframes nav-arrive { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { html.from-nav::after { animation-duration: .2s; animation-delay: 0s; } }
