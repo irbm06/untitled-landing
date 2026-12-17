@@ -198,7 +198,6 @@ if (cv) {
   modes[mode].visible = true;
   function setMode(i) {
     mode = i; stage.parentNode.dataset.mode = ['alone', 'together', 'random'][i];
-    if (hint) hint.textContent = i === 2 ? '눌러서 룰렛 돌리기' : '눌러서 같이 놀기';
     if (i === 2) setTimeout(() => spin(), 350);
   }
   addEventListener('hm-mode', e => setMode(e.detail));
